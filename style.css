@@ -27,18 +27,18 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 
 /* Nav: still state (default) */
 .nav { position: fixed; inset: 0 0 auto; z-index: 10; pointer-events: none; }
-.nav__bar { pointer-events: auto; width: 100%; height: 90px; margin: 0 auto;
+.nav__bar { pointer-events: auto; width: 100%; height: 80px; margin: 0 auto;
   background: var(--bg); border: 2.5px solid transparent; border-radius: 0;
-  transition: width var(--ease), margin var(--ease), border-radius var(--ease), border-color var(--ease); }
+  transition: width var(--ease), height var(--ease), margin var(--ease), border-radius var(--ease), border-color var(--ease); }
 .nav__inner { width: min(1156px, 100% - 48px); height: 100%; margin: 0 auto;
   display: flex; align-items: center;
   transition: width var(--ease); }
 
 .brand { display: flex; align-items: center; }
-.brand__icon { display: block; width: 45.75px; height: 45.75px; }
-.brand__name { display: block; width: 190.57px; overflow: hidden; padding-left: 12px;
+.brand__icon { display: block; width: 37px; height: 37px; transition: width var(--ease), height var(--ease); }
+.brand__name { display: block; width: 151.86px; overflow: hidden; padding-left: 9px;
   transition: width var(--ease), padding var(--ease), opacity .35s ease; }
-.brand__name img { display: block; width: 178.57px; transform: translateY(1px); }
+.brand__name img { display: block; width: 142.86px; transform: translateY(1px); }
 
 .nav__menu .link { transition: color .3s ease; }
 .nav__menu .link:hover, .nav__menu .link:focus-visible { color: var(--link-hover); }
@@ -70,7 +70,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 
 /* Nav: scroll state */
 .nav.is-scrolled .nav__bar { width: min(1100px, 100% - 32px); margin-top: 16px;
-  border-radius: 115px; border-color: var(--stroke); }
+  height: 70px; border-radius: 115px; border-color: var(--stroke); }
 .nav.is-scrolled .nav__inner { width: calc(100% - clamp(48px, 16vw, 176px)); }
 
 @media (min-width: 768px) {
@@ -82,13 +82,14 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   :root, :root[data-theme="dark"] { --accent: var(--accent-mobile); }
   .nav { padding: 0 16px; }
   .nav__bar { height: auto; max-width: 480px; }
-  .nav__inner, .nav.is-scrolled .nav__inner { width: calc(100% - 32px); flex-wrap: wrap; min-height: 90px; align-content: flex-start; padding: 23px 0; }
-  .nav.is-scrolled .nav__bar { width: 100%; border-radius: 45px; }
-  .brand__icon { width: 37px; height: 37px; }
-  .brand__name { width: 154.86px; }
-  .brand__name img { width: 142.86px; }
+  .nav__inner, .nav.is-scrolled .nav__inner { width: calc(100% - 32px); flex-wrap: wrap; min-height: 85px; align-content: flex-start; padding: 20.5px 0; }
+  .nav.is-scrolled .nav__bar { width: 100%; height: auto; border-radius: 45px; }
+  .brand__icon { width: 31.11px; height: 31.11px; }
+  .brand__name { width: 130.43px; }
+  .brand__name img { width: 121.43px; }
 
-  .theme { margin-right: 0; }
+  .theme { width: 40px; height: 40px; margin-right: 0; }
+  .theme svg { width: 20px; height: 20px; }
   .nav__bar.is-open .theme { opacity: 0; visibility: hidden; }
 
   .nav__toggle { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px;
@@ -102,11 +103,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   .nav__bar.is-open .nav__menu { max-height: 112px; opacity: 1; visibility: visible; padding: 4px 0 1px; }
   .nav__menu .link { line-height: 26px; padding: 0 32px; }
   .nav__menu .btn { margin-top: 11px; }
-}
-
-@media (max-width: 359px) {
-  .brand__name { width: 122px; }
-  .brand__name img { width: 110px; }
 }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
