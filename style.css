@@ -6,11 +6,13 @@
   color-scheme: light;
   --bg: #ffffff; --text: #11150a; --accent: #55662a; --accent-mobile: #55662a;
   --on-accent: #ffffff;
+  --stroke: #d3ddb0; --link-hover: #55662a;
   --theme-bg: #11150a; --theme-icon: #ffcc00;
   --ease: .6s cubic-bezier(.22, 1, .36, 1);
 }
 :root[data-theme="dark"] { color-scheme: dark;
   --bg: #0e110a; --text: #ffffff; --accent: #a8c13e;
+  --stroke: #1c2210; --link-hover: #a8c13e;
   --theme-bg: rgb(120 120 120 / .2); --theme-icon: #ffffff; }
 :root:not([data-theme="dark"]) .only-dark, :root[data-theme="dark"] .only-light { display: none; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .5s; animation-timing-function: ease; }
@@ -20,23 +22,14 @@ body { background: var(--bg); color: var(--text); font: 500 16px/1.4 "Khand", sa
 a { color: inherit; text-decoration: none; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-.hero { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; }
-
-.hero__message {
-  max-width: 760px;
-  padding: 120px 24px 40px;
-  color: #121410;
-  font: 500 clamp(30px, 4.2vw, 48px)/1.2 "Khand", sans-serif;
-  letter-spacing: -0.02em;
-  text-align: center;
-}
+.hero { min-height: 100vh; min-height: 100svh; }
 .placeholder { min-height: 100vh; }
 
 /* Nav: still state (default) */
 .nav { position: fixed; inset: 0 0 auto; z-index: 10; pointer-events: none; }
 .nav__bar { pointer-events: auto; width: 100%; height: 90px; margin: 0 auto;
-  background: var(--bg); border-radius: 0;
-  transition: width var(--ease), margin var(--ease), border-radius var(--ease); }
+  background: var(--bg); border: 2.5px solid transparent; border-radius: 0;
+  transition: width var(--ease), margin var(--ease), border-radius var(--ease), border-color var(--ease); }
 .nav__inner { width: min(1156px, 100% - 48px); height: 100%; margin: 0 auto;
   display: flex; align-items: center;
   transition: width var(--ease); }
@@ -46,6 +39,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .brand__name { display: block; width: 190.57px; overflow: hidden; padding-left: 12px;
   transition: width var(--ease), padding var(--ease), opacity .35s ease; }
 .brand__name img { display: block; width: 178.57px; transform: translateY(1px); }
+
+.nav__menu .link { transition: color .3s ease; }
+.nav__menu .link:hover, .nav__menu .link:focus-visible { color: var(--link-hover); }
 
 .nav__menu { display: flex; align-items: center; gap: 24px; }
 .nav__toggle { display: none; }
@@ -74,8 +70,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 
 /* Nav: scroll state */
 .nav.is-scrolled .nav__bar { width: min(1100px, 100% - 32px); margin-top: 16px;
-  border-radius: 115px; }
-.nav.is-scrolled .nav__inner { width: calc(100% - clamp(48px, 16vw, 181px)); }
+  border-radius: 115px; border-color: var(--stroke); }
+.nav.is-scrolled .nav__inner { width: calc(100% - clamp(48px, 16vw, 176px)); }
 
 @media (min-width: 768px) {
   .nav.is-scrolled .brand__name { width: 0; padding-left: 0; opacity: 0; }
@@ -86,7 +82,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   :root, :root[data-theme="dark"] { --accent: var(--accent-mobile); }
   .nav { padding: 0 16px; }
   .nav__bar { height: auto; max-width: 480px; }
-  .nav__inner, .nav.is-scrolled .nav__inner { width: calc(100% - 37px); flex-wrap: wrap; min-height: 90px; align-content: flex-start; padding: 23px 0; }
+  .nav__inner, .nav.is-scrolled .nav__inner { width: calc(100% - 32px); flex-wrap: wrap; min-height: 90px; align-content: flex-start; padding: 23px 0; }
   .nav.is-scrolled .nav__bar { width: 100%; border-radius: 45px; }
   .brand__icon { width: 37px; height: 37px; }
   .brand__name { width: 154.86px; }
