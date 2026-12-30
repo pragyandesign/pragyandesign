@@ -4,52 +4,43 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pragyan Design</title>
-  <link rel="icon" href="assets/icon-light-mode.svg">
-  <link rel="preload" href="assets/khand-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="assets/icon.svg">
   <script>try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}</script>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
   <header class="nav">
-    <div class="nav__bar">
-      <div class="nav__inner">
-        <a class="brand" href="#top" aria-label="Pragyan Design, home">
-          <img class="brand__icon only-light" src="assets/icon-light-mode.svg" alt="">
-          <img class="brand__icon only-dark" src="assets/icon-dark-mode.svg" alt="">
-          <span class="brand__name">
-            <img class="only-light" src="assets/wordmark-light-mode.svg" alt="">
-            <img class="only-dark" src="assets/wordmark-dark-mode.svg" alt="">
-          </span>
-        </a>
-
-        <button class="theme" type="button" aria-pressed="false" aria-label="Dark mode">
-          <svg class="theme__sun" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M12 19a1 1 0 0 1 .993 .883l.007 .117v1a1 1 0 0 1 -1.993 .117l-.007 -.117v-1a1 1 0 0 1 1 -1z" /> <path d="M18.313 16.91l.094 .083l.7 .7a1 1 0 0 1 -1.32 1.497l-.094 -.083l-.7 -.7a1 1 0 0 1 1.218 -1.567l.102 .07z" /> <path d="M7.007 16.993a1 1 0 0 1 .083 1.32l-.083 .094l-.7 .7a1 1 0 0 1 -1.497 -1.32l.083 -.094l.7 -.7a1 1 0 0 1 1.414 0z" /> <path d="M4 11a1 1 0 0 1 .117 1.993l-.117 .007h-1a1 1 0 0 1 -.117 -1.993l.117 -.007h1z" /> <path d="M21 11a1 1 0 0 1 .117 1.993l-.117 .007h-1a1 1 0 0 1 -.117 -1.993l.117 -.007h1z" /> <path d="M6.213 4.81l.094 .083l.7 .7a1 1 0 0 1 -1.32 1.497l-.094 -.083l-.7 -.7a1 1 0 0 1 1.217 -1.567l.102 .07z" /> <path d="M19.107 4.893a1 1 0 0 1 .083 1.32l-.083 .094l-.7 .7a1 1 0 0 1 -1.497 -1.32l.083 -.094l.7 -.7a1 1 0 0 1 1.414 0z" /> <path d="M12 2a1 1 0 0 1 .993 .883l.007 .117v1a1 1 0 0 1 -1.993 .117l-.007 -.117v-1a1 1 0 0 1 1 -1z" /> <path d="M12 7a5 5 0 1 1 -4.995 5.217l-.005 -.217l.005 -.217a5 5 0 0 1 4.995 -4.783z" /></svg>
-          <svg class="theme__moon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M12 1.992a10 10 0 1 0 9.236 13.838c.341 -.82 -.476 -1.644 -1.298 -1.31a6.5 6.5 0 0 1 -6.864 -10.787l.077 -.08c.551 -.63 .113 -1.653 -.758 -1.653h-.266l-.068 -.006l-.06 -.002z" /></svg>
+    <div class="nav__inner">
+      <a class="brand" href="#top" aria-label="Pragyan Design, home">
+        <img class="brand__icon" src="assets/icon.svg" alt="">
+        <img class="brand__name only-light" src="assets/wordmark-light-mode.svg" alt="">
+        <img class="brand__name only-dark" src="assets/wordmark-dark-mode.svg" alt="">
+      </a>
+      <div class="nav__right">
+        <button class="switch" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+          <span class="switch__track"><span class="switch__knob"><svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /> <path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7" /></svg><svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008" /></svg></span></span>
         </button>
-
-        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
-          <span></span>
-        </button>
-
         <nav class="nav__menu" id="menu" aria-label="Main">
           <a class="link" href="#work">Work</a>
           <a class="link" href="#about">About</a>
           <a class="btn" href="#contact">
-            <span class="btn__label">Contact</span>
-            <span class="btn__arrow" aria-hidden="true"><i></i></span>
+            <span class="btn__icon"><svg class="i-send" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M10 14l11 -11" /> <path d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5" /></svg></span><span>Let’s Talk</span>
           </a>
         </nav>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+          <svg class="i-menu-2" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M4 6l16 0" /> <path d="M4 12l16 0" /> <path d="M4 18l16 0" /></svg><svg class="i-x" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M18 6l-12 12" /> <path d="M6 6l12 12" /></svg>
+        </button>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <section class="hero" aria-label="Portfolio update">
-      <p class="hero__message">The rest of the portfolio is on its way. Come back soon.</p>
+    <section class="hero">
+      <h1>The rest of the portfolio is on its way. Come back soon.</h1>
     </section>
-    <!-- Temporary empty space so the scroll animation can be tested. Replace with Work. -->
-    <section class="placeholder" id="work"></section>
+    <!-- Temporary scroll room so the glass nav can be seen. Delete when real sections arrive. -->
+    <div class="scroll-room" aria-hidden="true"></div>
   </main>
 </body>
 </html>
